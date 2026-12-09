@@ -7,7 +7,24 @@ namespace App\Support;
  */
 class ChartAxis
 {
-    /** Batas atas: 1; 2; 2,5; atau 5 × 10^n yang ≥ $max. */
+    /**
+     * Angka depan yang boleh jadi batas atas, beserta jumlah pembagian garis bantunya.
+     * Langkahnya rapat supaya puncak data mengisi ±80–100% tinggi grafik (bukan separuh).
+     */
+    private const STEPS = [
+        '1' => 4,    // per 0,25
+        '1.2' => 4,  // per 0,3
+        '1.5' => 3,  // per 0,5
+        '2' => 4,    // per 0,5
+        '2.5' => 5,  // per 0,5
+        '3' => 3,    // per 1
+        '4' => 4,    // per 1
+        '5' => 5,    // per 1
+        '6' => 3,    // per 2
+        '8' => 4,    // per 2
+    ];
+
+    /** Batas atas: angka rapi dari STEPS × 10^n yang ≥ $max. */
     public static function ceiling(float $max): float
     {
         if ($max <= 0) {
@@ -15,9 +32,9 @@ class ChartAxis
         }
 
         $magnitude = 10 ** floor(log10($max));
-        foreach ([1, 2, 2.5, 5, 10] as $step) {
-            if ($step * $magnitude >= $max - 1e-9) {
-                return $step * $magnitude;
+        foreach (array_keys(self::STEPS) as $step) {
+            if ((float) $step * $magnitude >= $max - 1e-9) {
+                return (float) $step * $magnitude;
             }
         }
 
@@ -25,15 +42,14 @@ class ChartAxis
     }
 
     /**
-     * Nilai garis bantu dari 0 sampai $ceiling. Jumlah pembagian dipilih supaya tiap langkah bulat:
-     * 1 → per 0,25 · 2 → per 0,5 · 2,5 → per 0,5 · 5 → per 1.
+     * Nilai garis bantu dari 0 sampai $ceiling, dibagi sesuai STEPS supaya tiap langkah bulat.
      *
      * @return list<float>
      */
     public static function ticks(float $ceiling): array
     {
-        $lead = round($ceiling / 10 ** floor(log10($ceiling)), 2);
-        $divisions = in_array($lead, [2.5, 5.0], true) ? 5 : 4;
+        $lead = (string) round($ceiling / 10 ** floor(log10($ceiling)), 2);
+        $divisions = self::STEPS[$lead] ?? 4;
 
         return array_map(fn ($i) => $ceiling * $i / $divisions, range(0, $divisions));
     }

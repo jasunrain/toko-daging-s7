@@ -139,8 +139,9 @@
 
         <div class="grid grid-cols-1 lg:grid-cols-[1fr_320px]">
 
-            {{-- Omzet harian --}}
-            <div class="p-5 min-w-0 lg:border-r border-line">
+            {{-- Omzet harian + produk teratas (kolom kiri), supaya tingginya seimbang dengan daftar kategori --}}
+            <div class="min-w-0 lg:border-r border-line divide-y divide-line">
+            <div class="p-5">
                 <div class="flex items-baseline justify-between gap-3 mb-4">
                     <h4 class="text-[13px] font-semibold">Omzet harian</h4>
                     <span class="flex items-center gap-1.5 text-[11px] text-faint">
@@ -177,14 +178,47 @@
                 </details>
             </div>
 
-            {{-- Kategori & produk teratas --}}
-            <div class="border-t lg:border-t-0 border-line divide-y divide-line">
-                <div class="p-5">
+            {{-- Produk teratas --}}
+            <div class="p-5">
+                <div class="flex items-baseline justify-between gap-3 mb-2">
+                    <h4 class="text-[13px] font-semibold">Produk teratas</h4>
+                    <span class="text-[11px] text-faint">menurut omzet</span>
+                </div>
+                @if ($perf['topProducts']->isEmpty())
+                    <p class="text-[13px] text-faint">Belum ada penjualan di periode ini.</p>
+                @else
+                    @php $topMax = (float) $perf['topProducts']->max('revenue') ?: 1; @endphp
+                    <div class="grid sm:grid-cols-2 gap-x-8">
+                        @foreach ($perf['topProducts'] as $i => $prod)
+                            <div class="flex items-center gap-3 py-2.5 border-b border-line">
+                                <span class="display num text-[15px] w-5 {{ $i === 0 ? 'text-accent' : 'text-faint' }}">{{ $i + 1 }}</span>
+                                <div class="flex-1 min-w-0">
+                                    <div class="flex items-baseline justify-between gap-3">
+                                        <p class="text-[13px] font-medium truncate">{{ $prod->name }}</p>
+                                        <span class="text-[13px] num font-semibold shrink-0">{{ $short($prod->revenue) }}</span>
+                                    </div>
+                                    <div class="mt-1.5 flex items-center gap-2">
+                                        <div class="flex-1 h-1 bg-sunken">
+                                            <div class="h-full {{ $i === 0 ? 'bg-accent' : 'bg-line-strong' }}" style="width: {{ (float) $prod->revenue / $topMax * 100 }}%"></div>
+                                        </div>
+                                        <span class="text-[11px] text-faint num shrink-0">{{ rtrim(rtrim(number_format($prod->qty, 2, ',', '.'), '0'), ',') }} {{ $prod->unit }}</span>
+                                    </div>
+                                </div>
+                            </div>
+                        @endforeach
+                    </div>
+                @endif
+            </div>
+            </div>
+
+            {{-- Kategori --}}
+            <div class="border-t lg:border-t-0 border-line flex flex-col">
+                <div class="p-5 flex-1 flex flex-col">
                     <h4 class="text-[13px] font-semibold mb-4">Omzet per kategori</h4>
                     @if ($perf['categories']->isEmpty())
                         <p class="text-[13px] text-faint">Belum ada penjualan di periode ini.</p>
                     @else
-                        <x-chart.bars :items="$perf['categories']->map(fn ($cat) => [
+                        <x-chart.bars class="flex-1 flex flex-col justify-between" :items="$perf['categories']->map(fn ($cat) => [
                             'label' => $cat->name,
                             'value' => (float) $cat->revenue,
                             'display' => Fmt::short($cat->revenue),
@@ -193,21 +227,6 @@
                     @endif
                 </div>
 
-                <div class="p-5">
-                    <h4 class="text-[13px] font-semibold mb-3">Produk teratas</h4>
-                    @forelse ($perf['topProducts'] as $i => $prod)
-                        <div class="flex items-center gap-3 py-2 {{ $loop->last ? '' : 'border-b border-line' }}">
-                            <span class="display text-[15px] w-4 text-center {{ $i === 0 ? 'text-accent' : 'text-faint' }}">{{ $i + 1 }}</span>
-                            <div class="flex-1 min-w-0">
-                                <p class="text-[13px] font-medium truncate">{{ $prod->name }}</p>
-                                <p class="text-[11px] text-faint num">{{ rtrim(rtrim(number_format($prod->qty, 2, ',', '.'), '0'), ',') }} {{ $prod->unit }} terjual</p>
-                            </div>
-                            <span class="text-[13px] num font-semibold">{{ $short($prod->revenue) }}</span>
-                        </div>
-                    @empty
-                        <p class="text-[13px] text-faint">Belum ada penjualan di periode ini.</p>
-                    @endforelse
-                </div>
             </div>
         </div>
     </section>

@@ -174,7 +174,7 @@
 
     {{-- Arus kas & kategori --}}
     <div class="grid grid-cols-1 lg:grid-cols-5 gap-6">
-        <section class="panel p-5 lg:col-span-3">
+        <section class="panel p-5 lg:col-span-3 flex flex-col">
             <h3 class="panel-title">Penjualan vs pembelian per minggu</h3>
             <p class="text-xs text-muted mt-1 mb-4">Pembelian = nilai faktur stok dari supplier.</p>
             <x-chart.grouped
@@ -183,6 +183,8 @@
                     ['name' => 'Penjualan', 'color' => 'bg-accent', 'values' => array_column($weeks, 'sales')],
                     ['name' => 'Pembelian', 'color' => 'bg-series-2', 'values' => array_column($weeks, 'purchases')],
                 ]"
+                height="flex-1 min-h-56"
+                class="flex-1"
                 label="Penjualan dan pembelian per minggu" />
         </section>
 

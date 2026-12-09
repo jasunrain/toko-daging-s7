@@ -23,7 +23,8 @@
     ], array_keys($labels));
 @endphp
 
-<div x-data="{ hover: null, tips: @js($tips) }" role="group" aria-label="{{ $label }}" {{ $attributes }}>
+{{-- height boleh berisi "flex-1 min-h-…" agar grafik mengisi sisa tinggi panel. --}}
+<div x-data="{ hover: null, tips: @js($tips) }" role="group" aria-label="{{ $label }}" {{ $attributes->merge(['class' => 'flex flex-col']) }}>
     <div class="flex flex-wrap gap-x-4 gap-y-1 mb-3 text-xs text-muted">
         @foreach ($series as $s)
             <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm {{ $s['color'] }}"></span>{{ $s['name'] }}</span>
@@ -37,7 +38,7 @@
             </div>
         @endforeach
 
-        <div class="absolute inset-0 flex items-end gap-2">
+        <div class="absolute inset-0 flex items-end gap-3 sm:gap-6 px-1">
             @foreach ($labels as $i => $groupLabel)
                 <div class="relative flex-1 h-full flex items-end justify-center gap-0.5 outline-none focus-visible:bg-sunken"
                      tabindex="0"
@@ -46,7 +47,7 @@
                      @focus="hover = {{ $i }}" @blur="hover = null">
                     @foreach ($series as $s)
                         @php $value = $s['values'][$i]; @endphp
-                        <div class="flex-1 max-w-6 rounded-t-sm {{ $s['color'] }} transition-opacity duration-100"
+                        <div class="flex-1 {{ count($labels) <= 8 ? 'max-w-9' : 'max-w-6' }} rounded-t-sm {{ $s['color'] }} transition-opacity duration-100"
                              :class="hover !== null && hover !== {{ $i }} && 'opacity-35'"
                              style="height: {{ $value > 0 ? max(1, $value / $ceiling * 100) : 0 }}%"></div>
                     @endforeach
@@ -71,7 +72,7 @@
         </div>
     </div>
 
-    <div class="flex gap-2 ml-11 mt-1.5" aria-hidden="true">
+    <div class="flex gap-3 sm:gap-6 px-1 ml-11 mt-1.5" aria-hidden="true">
         @foreach ($labels as $groupLabel)
             <span class="flex-1 text-center text-[10px] text-faint num whitespace-nowrap overflow-hidden text-ellipsis">{{ $groupLabel }}</span>
         @endforeach

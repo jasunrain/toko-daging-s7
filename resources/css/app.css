@@ -145,7 +145,7 @@
     .panel-head { @apply flex items-center justify-between gap-3 px-5 h-12 border-b border-line; }
     .panel-title { @apply text-[13px] font-semibold text-ink; }
 
-    .btn { @apply inline-flex items-center justify-center gap-2 h-9 px-3.5 rounded-md text-[13px] font-semibold whitespace-nowrap transition-colors disabled:opacity-40 disabled:cursor-not-allowed; }
+    .btn { @apply inline-flex items-center justify-center gap-2 h-9 px-3.5 rounded-md text-[13px] font-semibold whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-40 disabled:cursor-not-allowed; }
     .btn-sm { @apply h-8 px-2.5 text-xs; }
     .btn-primary { @apply bg-accent text-white hover:bg-accent-hover; }
     .btn-secondary { @apply bg-surface border border-line-strong text-ink hover:bg-sunken; }
@@ -183,4 +183,29 @@
     .segmented button[aria-pressed='true'] { @apply bg-surface text-ink shadow-sm; }
 
     .empty { @apply px-5 py-14 text-center text-[13px] text-faint; }
+
+    /* Dialog konfirmasi (partials/dialog.blade.php) */
+    .ui-dialog { @apply m-auto p-0 bg-surface text-ink border border-line-strong rounded-lg overflow-hidden; box-shadow: 0 24px 48px -12px rgb(0 0 0 / .35); }
+    .ui-dialog::backdrop { background: rgb(var(--ink) / .45); }
+    .dark .ui-dialog::backdrop { background: rgb(0 0 0 / .65); }
+    .ui-dialog[open] { animation: ui-pop 140ms ease-out; }
+    .ui-dialog-icon { @apply shrink-0 w-9 h-9 rounded-md flex items-center justify-center text-[15px] bg-accent-soft text-accent; }
+    .ui-dialog[data-tone='default'] .ui-dialog-icon { @apply bg-sunken text-muted; }
+    .ui-dialog[data-tone='default'] [data-ui-ok] { @apply bg-ink text-surface hover:opacity-90; }
+
+    /* Toast (ui.toast) */
+    .ui-toast { @apply pointer-events-auto w-full sm:w-[360px] flex items-start gap-3 px-4 py-3 bg-surface border border-line-strong border-l-[3px] rounded-md text-[13px] leading-snug; box-shadow: 0 12px 28px -10px rgb(0 0 0 / .3); animation: ui-slide 160ms ease-out; }
+    .ui-toast.is-leaving { opacity: 0; transform: translateY(4px); transition: opacity 150ms, transform 150ms; }
+    .ui-toast-icon { @apply mt-0.5 text-[13px]; }
+    .ui-toast-warn { @apply border-l-warn; } .ui-toast-warn .ui-toast-icon { @apply text-warn; }
+    .ui-toast-error { @apply border-l-accent; } .ui-toast-error .ui-toast-icon { @apply text-accent; }
+    .ui-toast-ok { @apply border-l-ok; } .ui-toast-ok .ui-toast-icon { @apply text-ok; }
+    .ui-toast-info { @apply border-l-ink; } .ui-toast-info .ui-toast-icon { @apply text-muted; }
+}
+
+@keyframes ui-pop { from { opacity: 0; transform: translateY(6px) scale(.98); } }
+@keyframes ui-slide { from { opacity: 0; transform: translateY(8px); } }
+
+@media (prefers-reduced-motion: reduce) {
+    .ui-dialog[open], .ui-toast { animation: none; }
 }

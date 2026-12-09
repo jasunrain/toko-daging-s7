@@ -81,7 +81,11 @@
                                 <a href="{{ route('products.edit', $product) }}" class="btn btn-ghost btn-sm">Edit</a>
                                 <form action="{{ route('products.toggle', $product) }}" method="POST" class="inline">
                                     @csrf @method('PATCH')
-                                    <button type="submit" class="btn btn-ghost btn-sm" onclick="return confirm('Ubah status aktif produk ini?')">
+                                    <button type="submit" class="btn btn-ghost btn-sm"
+                                            data-confirm-title="{{ $product->is_active ? 'Nonaktifkan' : 'Aktifkan' }} {{ $product->name }}?"
+                                            data-confirm="{{ $product->is_active ? 'Produk tidak akan muncul di kasir sampai diaktifkan lagi. Riwayat penjualan tetap tersimpan.' : 'Produk akan muncul kembali di kasir.' }}"
+                                            data-confirm-ok="{{ $product->is_active ? 'Nonaktifkan' : 'Aktifkan' }}"
+                                            data-confirm-tone="{{ $product->is_active ? 'danger' : 'default' }}">
                                         {{ $product->is_active ? 'Nonaktifkan' : 'Aktifkan' }}
                                     </button>
                                 </form>

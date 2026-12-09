@@ -25,9 +25,16 @@
     $ceiling = ChartAxis::ceiling(max($values ?: [0]));
     $peakIndex = $peak && max($values ?: [0]) > 0 ? array_search(max($values), $values, true) : null;
     $tips = array_map(fn ($i) => ['title' => $i['title'], 'lines' => $i['lines'] ?? []], $items);
+    // Sedikit data = batang lebih lebar, supaya tidak tampak kurus dengan celah kosong lebar.
+    $barWidth = match (true) {
+        count($items) <= 8 => 'max-w-12',
+        count($items) <= 16 => 'max-w-9',
+        default => 'max-w-6',
+    };
 @endphp
 
-<div x-data="{ hover: null, tips: @js($tips) }" role="group" aria-label="{{ $label }}" {{ $attributes }}>
+{{-- height boleh berisi "flex-1 min-h-…" agar grafik mengisi sisa tinggi panel. --}}
+<div x-data="{ hover: null, tips: @js($tips) }" role="group" aria-label="{{ $label }}" {{ $attributes->merge(['class' => 'flex flex-col']) }}>
     <div class="relative {{ $height }} ml-11">
         @foreach (ChartAxis::ticks($ceiling) as $tick)
             <div class="absolute inset-x-0 border-t border-line" style="bottom: {{ $tick / $ceiling * 100 }}%">
@@ -43,7 +50,7 @@
                      aria-label="{{ $item['title'] }}: {{ implode(', ', $item['lines'] ?? []) }}"
                      @mouseenter="hover = {{ $i }}" @mouseleave="hover = null"
                      @focus="hover = {{ $i }}" @blur="hover = null">
-                    <div class="w-full max-w-6 rounded-t-sm {{ $color }} transition-opacity duration-100"
+                    <div class="w-full {{ $barWidth }} rounded-t-sm {{ $color }} transition-opacity duration-100"
                          :class="hover !== null && hover !== {{ $i }} && 'opacity-35'"
                          style="height: {{ $pct }}%"></div>
                     @if ($i === $peakIndex)

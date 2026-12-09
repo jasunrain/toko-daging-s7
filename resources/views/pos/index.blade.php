@@ -166,14 +166,14 @@ function posApp() {
 
         addToCart(product) {
             if (product.stock <= 0) {
-                alert('Stok produk ini sedang habis.');
+                ui.toast(product.name + ' tidak bisa ditambahkan ke pesanan.', { tone: 'warn', title: 'Stok habis' });
                 return;
             }
             const existing = this.cart.find(i => i.id === product.id);
             const step = product.allowsDecimal ? 1.0 : 1;
             if (existing) {
                 if (existing.qty + step > product.stock) {
-                    alert('Jumlah melebihi stok yang tersedia (' + product.stock + ' ' + product.unit + ').');
+                    ui.toast('Sisa stok ' + product.name + ' hanya ' + product.stock + ' ' + product.unit + '.', { tone: 'warn', title: 'Melebihi stok' });
                     return;
                 }
                 existing.qty = Math.round((existing.qty + step) * 1000) / 1000;
@@ -186,7 +186,7 @@ function posApp() {
             const item = this.cart[i];
             const s = item.allowsDecimal ? 0.5 : 1;
             if (item.qty + s > item.stock) {
-                alert('Stok maksimal tercapai: ' + item.stock + ' ' + item.unit);
+                ui.toast('Sisa stok ' + item.name + ' hanya ' + item.stock + ' ' + item.unit + '.', { tone: 'warn', title: 'Stok maksimal tercapai' });
                 return;
             }
             item.qty = Math.round((item.qty + s) * 1000) / 1000;
@@ -217,10 +217,15 @@ function posApp() {
         },
 
         clearCart() {
-            if (confirm('Kosongkan semua item di keranjang?')) {
+            ui.confirm({
+                title: 'Kosongkan pesanan?',
+                message: 'Semua ' + this.cart.length + ' item di pesanan ini akan dihapus.',
+                confirmText: 'Kosongkan',
+            }).then(ok => {
+                if (!ok) return;
                 this.cart = [];
                 this.paidAmount = 0;
-            }
+            });
         },
 
         get grandTotal() {

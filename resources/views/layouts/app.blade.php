@@ -156,6 +156,7 @@
         </main>
     </div>
 
+    @include('partials.dialog')
     @stack('scripts')
 </body>
 </html>

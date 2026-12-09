@@ -21,7 +21,9 @@
             </p>
         </div>
         <form action="{{ route('saw.sub-criteria.reset') }}" method="POST" class="shrink-0"
-              onsubmit="return confirm('Kembalikan semua kriteria dan sub-kriteria ke pengaturan bawaan?')">
+              data-confirm-title="Kembalikan pengaturan bawaan?"
+              data-confirm="Bobot kriteria dan batas sub-kriteria yang sudah Anda ubah akan diganti dengan nilai bawaan."
+              data-confirm-ok="Kembalikan">
             @csrf
             <button type="submit" class="btn btn-ghost">
                 <i class="fa-solid fa-rotate-left text-[11px]"></i> Kembalikan bawaan
