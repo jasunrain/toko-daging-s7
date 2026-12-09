@@ -46,7 +46,6 @@ return new class extends Migration
             $table->foreignId('product_id')->constrained()->restrictOnDelete();
             $table->decimal('qty', 10, 3);
             $table->decimal('price', 15, 2);
-            // Disalin dari products.avg_buy_price saat transaksi, supaya laba masa lalu tidak berubah.
             $table->decimal('buy_price', 15, 2);
             $table->decimal('subtotal', 15, 2);
             $table->timestamps();
@@ -57,7 +56,6 @@ return new class extends Migration
             $table->foreignId('product_id')->constrained()->restrictOnDelete();
             $table->foreignId('user_id')->constrained()->restrictOnDelete();
             $table->string('type', 20);
-            // Selisih stok: negatif untuk susut/rusak, bisa +/- untuk opname.
             $table->decimal('qty', 10, 3);
             $table->text('reason');
             $table->timestamps();

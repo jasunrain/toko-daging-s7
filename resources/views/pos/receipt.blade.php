@@ -15,8 +15,8 @@
         .mt { margin-top: 4px; }
         .actions { display: flex; justify-content: center; gap: 8px; margin: 8px auto 28px; font-family: system-ui, sans-serif; }
         .actions a, .actions button { display: inline-flex; align-items: center; height: 36px; padding: 0 14px; border-radius: 6px; text-decoration: none; font-size: 13px; font-weight: 600; cursor: pointer; border: 1px solid #d2cbc2; background: #fff; color: #1c1917; }
-        .actions button { background: #c4161c; border-color: #c4161c; color: #fff; }
-        .actions button:hover { background: #a31016; }
+        .actions button { background: #c8102e; border-color: #c8102e; color: #fff; }
+        .actions button:hover { background: #a30c25; }
         @media print { .actions { display: none; } body { padding: 0; } }
     </style>
 </head>

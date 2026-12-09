@@ -2,15 +2,14 @@
 <html lang="id">
 <head>
     @include('partials.head')
-    <title>Masuk — Toko Daging</title>
+    <title>Masuk — Irisan</title>
 </head>
 <body class="min-h-screen grid lg:grid-cols-[1fr_minmax(420px,520px)]">
 
     {{-- Papan nama --}}
     <aside class="hidden lg:flex flex-col justify-between bg-accent text-white p-10">
-        <a href="{{ url('/') }}" class="flex items-center gap-2.5">
-            <span class="w-8 h-8 rounded bg-white text-accent flex items-center justify-center display text-sm">TD</span>
-            <span class="display text-lg">Toko Daging</span>
+        <a href="{{ url('/') }}" class="flex items-center" aria-label="Irisan">
+            <img src="{{ asset('images/brand/irisan-logo-putih.svg') }}" alt="Irisan" class="h-10 w-auto">
         </a>
 
         <div>
@@ -20,15 +19,15 @@
             </p>
         </div>
 
-        <p class="text-xs text-white/60">&copy; {{ date('Y') }} Toko Daging</p>
+        <p class="text-xs text-white/60">&copy; {{ date('Y') }} Irisan · Toko Daging</p>
     </aside>
 
     {{-- Form --}}
     <main class="flex flex-col justify-center px-6 py-10 sm:px-12 bg-canvas">
         <div class="w-full max-w-sm mx-auto">
-            <a href="{{ url('/') }}" class="lg:hidden flex items-center gap-2.5 mb-10">
-                <span class="w-8 h-8 rounded bg-accent text-white flex items-center justify-center display text-sm">TD</span>
-                <span class="display text-lg">Toko Daging</span>
+            <a href="{{ url('/') }}" class="lg:hidden flex items-center mb-10" aria-label="Irisan">
+                <img src="{{ asset('images/brand/irisan-logo.svg') }}" alt="Irisan" class="h-9 w-auto dark:hidden">
+                <img src="{{ asset('images/brand/irisan-logo-putih.svg') }}" alt="Irisan" class="h-9 w-auto hidden dark:block">
             </a>
 
             <h1 class="display text-[30px] leading-tight">Masuk</h1>

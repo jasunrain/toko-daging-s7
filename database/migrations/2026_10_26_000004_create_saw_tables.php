@@ -12,7 +12,7 @@ return new class extends Migration
             $table->id();
             $table->string('code', 10)->unique();
             $table->string('name', 100);
-            $table->string('type', 10); // benefit / cost
+            $table->string('type', 10); 
             $table->decimal('weight', 5, 4);
             $table->timestamps();
         });

@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
     @include('partials.head')
-    <title>@yield('title', 'Dashboard') — Toko Daging</title>
+    <title>@yield('title', 'Dashboard') — Irisan</title>
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.1/dist/cdn.min.js"></script>
     @stack('styles')
 </head>
@@ -32,9 +32,9 @@
            :class="sidebarOpen ? 'translate-x-0' : '-translate-x-full'">
 
         <div class="h-14 flex items-center justify-between px-5 border-b border-line shrink-0">
-            <a href="{{ route('dashboard') }}" class="flex items-center gap-2.5">
-                <span class="w-7 h-7 rounded bg-accent text-white flex items-center justify-center display text-[13px]">TD</span>
-                <span class="display text-[17px] leading-none">Toko Daging</span>
+            <a href="{{ route('dashboard') }}" class="flex items-center" aria-label="Irisan — Dashboard">
+                <img src="{{ asset('images/brand/irisan-logo.svg') }}" alt="Irisan" class="h-8 w-auto dark:hidden">
+                <img src="{{ asset('images/brand/irisan-logo-putih.svg') }}" alt="Irisan" class="h-8 w-auto hidden dark:block">
             </a>
             <button @click="sidebarOpen = false" class="btn-icon lg:hidden" aria-label="Tutup menu">
                 <i class="fa-solid fa-xmark"></i>

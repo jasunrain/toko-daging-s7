@@ -2,15 +2,15 @@
 <html lang="id">
 <head>
     @include('partials.head')
-    <title>Toko Daging — Kasir & Manajemen Stok</title>
+    <title>Irisan — Kasir & Manajemen Stok Toko Daging</title>
 </head>
 <body class="min-h-screen flex flex-col">
 
     <header class="border-b border-line">
         <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-            <a href="{{ url('/') }}" class="flex items-center gap-2.5">
-                <span class="w-8 h-8 rounded bg-accent text-white flex items-center justify-center display text-sm">TD</span>
-                <span class="display text-lg">Toko Daging</span>
+            <a href="{{ url('/') }}" class="flex items-center" aria-label="Irisan">
+                <img src="{{ asset('images/brand/irisan-logo.svg') }}" alt="Irisan" class="h-9 w-auto dark:hidden">
+                <img src="{{ asset('images/brand/irisan-logo-putih.svg') }}" alt="Irisan" class="h-9 w-auto hidden dark:block">
             </a>
             <div class="flex items-center gap-2">
                 <button type="button" data-theme-toggle class="btn-icon" title="Ganti tema" aria-label="Ganti tema">
@@ -68,7 +68,7 @@
     </main>
 
     <footer class="border-t border-line">
-        <div class="max-w-6xl mx-auto px-6 py-6 text-xs text-faint">&copy; {{ date('Y') }} Toko Daging</div>
+        <div class="max-w-6xl mx-auto px-6 py-6 text-xs text-faint">&copy; {{ date('Y') }} Irisan · Toko Daging</div>
     </footer>
 
 </body>

@@ -27,23 +27,31 @@
 }
 
 @theme {
-    --font-sans: 'Archivo', ui-sans-serif, system-ui, sans-serif;
+    --font-sans: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
     --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+    /* Sudut tegas ala papan harga/etalase, bukan kartu membulat khas template. */
+    --radius-xs: 1px;
+    --radius-sm: 2px;
+    --radius: 2px;
+    --radius-md: 3px;
+    --radius-lg: 4px;
+    --radius-xl: 6px;
 }
 
 :root {
-    --canvas: 246 244 240;
+    --canvas: 245 243 240;
     --surface: 255 255 255;
-    --sunken: 240 237 232;
-    --line: 228 223 216;
-    --line-strong: 210 203 194;
-    --ink: 28 25 23;
-    --muted: 87 82 77;
-    --faint: 139 132 124;
-    --accent: 196 22 28;
-    --accent-hover: 163 16 22;
-    --accent-soft: 252 234 232;
-    --accent-ink: 163 16 22;
+    --sunken: 239 235 231;
+    --line: 226 220 214;
+    --line-strong: 205 197 189;
+    --ink: 26 20 20;          /* #1A1414, sama dengan teks logo */
+    --muted: 84 76 74;
+    --faint: 136 127 123;
+    --accent: 200 16 46;      /* #C8102E, merah utama brand */
+    --accent-hover: 163 12 37;
+    --accent-soft: 251 232 235;
+    --accent-ink: 163 12 37;
     --ok: 21 128 61;
     --warn: 180 83 9;
     --series-2: 31 111 178;
@@ -59,10 +67,10 @@
     --ink: 241 237 232;
     --muted: 178 170 161;
     --faint: 122 115 108;
-    --accent: 228 58 58;
-    --accent-hover: 240 84 84;
-    --accent-soft: 58 22 21;
-    --accent-ink: 255 140 130;
+    --accent: 230 52 78;      /* #C8102E dicerahkan agar kontras di latar gelap */
+    --accent-hover: 240 86 108;
+    --accent-soft: 60 18 25;
+    --accent-ink: 255 138 154;
     --ok: 88 199 128;
     --warn: 232 162 64;
     --series-2: 62 139 219;
@@ -99,12 +107,12 @@
         --sunken: 240 237 232;
         --line: 228 223 216;
         --line-strong: 210 203 194;
-        --ink: 28 25 23;
-        --muted: 87 82 77;
-        --faint: 139 132 124;
-        --accent: 196 22 28;
-        --accent-soft: 252 234 232;
-        --accent-ink: 163 16 22;
+        --ink: 26 20 20;
+        --muted: 84 76 74;
+        --faint: 136 127 123;
+        --accent: 200 16 46;
+        --accent-soft: 251 232 235;
+        --accent-ink: 163 12 37;
         --ok: 21 128 61;
         --warn: 180 83 9;
         --series-2: 31 111 178;
@@ -129,7 +137,7 @@
 }
 
 @layer components {
-    .display { font-stretch: 82%; @apply font-bold tracking-tight; }
+    .display { @apply font-bold tracking-[-0.03em]; }
     .num { font-variant-numeric: tabular-nums; }
     .eyebrow { @apply text-[11px] font-semibold uppercase tracking-[0.08em] text-faint; }
 
